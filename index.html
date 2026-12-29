@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b17">
+<title>MotoTaxi Colón</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f3;color:#17231d;font-family:Arial,sans-serif}
+header{background:#101b17;color:white;padding:24px 20px;border-radius:0 0 24px 24px}
+.brand{font-size:25px;font-weight:800}
+.brand span{color:#a8e6a0}
+header p{color:#c7d3cc;margin-bottom:0}
+main{max-width:520px;margin:auto;padding:20px}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tabs button{flex:1;padding:14px;border:0;border-radius:12px;background:#e0e7e1;font-weight:bold}
+.tabs button.active{background:#183c2c;color:white}
+.card{background:white;padding:20px;border-radius:18px;margin:14px 0;box-shadow:0 4px 18px #00000009}
+h2{font-size:20px;margin-top:0}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input{width:100%;padding:15px;border:1px solid #d9e0da;border-radius:10px;font-size:16px}
+.primary{width:100%;padding:16px;background:#1d633e;color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:18px}
+.note{font-size:12px;color:#69766e;line-height:1.5}
+.hidden{display:none}
+.icon{font-size:28px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">MotoTaxi <span>Colón</span></div>
+ <p>Tu viaje, fácil y seguro.</p>
+</header>
+<main>
+ <div class="tabs">
+  <button id="passTab" class="active" onclick="showPage('pass')">Pasajero</button>
+  <button id="driverTab" onclick="showPage('driver')">Conductor</button>
+ </div>
+
+ <section id="pass">
+  <div class="card">
+   <div class="icon">🏍️</div>
+   <h2>¿Adónde quieres ir?</h2>
+   <label>Tu nombre</label>
+   <input id="name" placeholder="Escribe tu nombre">
+   <label>Teléfono</label>
+   <input id="phone" type="tel" placeholder="Tu número de teléfono">
+   <label>Lugar de recogida</label>
+   <input id="origin" placeholder="¿Dónde te recogemos?">
+   <label>Destino</label>
+   <input id="destination" placeholder="¿Adónde vas?">
+   <button class="primary" onclick="prepareTrip()">Preparar solicitud</button>
+   <p class="note">La ubicación y el destino deben ser correctos. La solicitud todavía no se envía al conductor.</p>
+   <div id="preview" class="hidden"></div>
+  </div>
+ </section>
+
+ <section id="driver" class="hidden">
+  <div class="card">
+   <div class="icon">🛵</div>
+   <h2>Panel del conductor</h2>
+   <p>Acceso privado del conductor.</p>
+   <label>Contraseña</label>
+   <input id="password" type="password" placeholder="Contraseña">
+   <button class="primary" onclick="alert('El acceso se conectará cuando configuremos el sistema de usuarios.')">Entrar</button>
+   <p class="note">El acceso real y la recepción de viajes se configurarán más adelante.</p>
+  </div>
+ </section>
+</main>
+<script>
+function showPage(page){
+ document.getElementById('pass').classList.toggle('hidden',page!=='pass');
+ document.getElementById('driver').classList.toggle('hidden',page!=='driver');
+ document.getElementById('passTab').classList.toggle('active',page==='pass');
+ document.getElementById('driverTab').classList.toggle('active',page==='driver');
+}
+function prepareTrip(){
+ const n=document.getElementById('name').value.trim();
+ const p=document.getElementById('phone').value.trim();
+ const o=document.getElementById('origin').value.trim();
+ const d=document.getElementById('destination').value.trim();
+ if(!n||!p||!o||!d){alert('Completa todos los campos.');return;}
+ const box=document.getElementById('preview');
+ box.classList.remove('hidden');
+ box.innerHTML='<hr><h3>Resumen del viaje</h3><p><b>Pasajero:</b> '+safe(n)+'</p><p><b>Recogida:</b> '+safe(o)+'</p><p><b>Destino:</b> '+safe(d)+'</p><p class="note">Este es solamente un resumen. Todavía no se ha enviado ninguna solicitud.</p>';
+}
+function safe(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
