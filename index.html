@@ -4,90 +4,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101b17">
+<meta name="theme-color" content="#101827">
 <title>MotoTaxi Colón</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f3;color:#17231d;font-family:Arial,sans-serif}
-header{background:#101b17;color:white;padding:24px 20px;border-radius:0 0 24px 24px}
-.brand{font-size:25px;font-weight:800}
-.brand span{color:#a8e6a0}
-header p{color:#c7d3cc;margin-bottom:0}
-main{max-width:520px;margin:auto;padding:20px}
-.tabs{display:flex;gap:8px;margin:15px 0}
-.tabs button{flex:1;padding:14px;border:0;border-radius:12px;background:#e0e7e1;font-weight:bold}
-.tabs button.active{background:#183c2c;color:white}
-.card{background:white;padding:20px;border-radius:18px;margin:14px 0;box-shadow:0 4px 18px #00000009}
-h2{font-size:20px;margin-top:0}
-label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
-input{width:100%;padding:15px;border:1px solid #d9e0da;border-radius:10px;font-size:16px}
-.primary{width:100%;padding:16px;background:#1d633e;color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:18px}
-.note{font-size:12px;color:#69766e;line-height:1.5}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:#182438}
+.logo{font-size:42px}
+h1{color:#ffc928;margin:8px}
+header p{color:#c5cedb}
+main{max-width:480px;margin:auto;padding:18px}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+button{border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer}
+.tabs button{flex:1}
+.tab{background:#29374c;color:white}
+.tab.active,.primary{background:#ffc928;color:#172033}
+.card{background:#1b293e;padding:20px;border-radius:18px;margin-bottom:16px}
+h2{font-size:21px}
+label{display:block;margin:14px 0 6px;color:#dce4ef}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #526078;background:#101827;color:white;font-size:16px}
+.primary{width:100%;margin-top:18px}
+.secondary{background:#34445d;color:white;width:100%;margin-top:10px}
+.small{font-size:13px;color:#aebbd0;line-height:1.5}
 .hidden{display:none}
-.icon{font-size:28px}
+footer{text-align:center;color:#aebbd0;padding:20px;font-size:13px}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">MotoTaxi <span>Colón</span></div>
- <p>Tu viaje, fácil y seguro.</p>
+<div class="logo">🏍️</div>
+<h1>MotoTaxi Colón</h1>
+<p>Tu transporte rápido y seguro</p>
 </header>
 <main>
- <div class="tabs">
-  <button id="passTab" class="active" onclick="showPage('pass')">Pasajero</button>
-  <button id="driverTab" onclick="showPage('driver')">Conductor</button>
- </div>
-
- <section id="pass">
-  <div class="card">
-   <div class="icon">🏍️</div>
-   <h2>¿Adónde quieres ir?</h2>
-   <label>Tu nombre</label>
-   <input id="name" placeholder="Escribe tu nombre">
-   <label>Teléfono</label>
-   <input id="phone" type="tel" placeholder="Tu número de teléfono">
-   <label>Lugar de recogida</label>
-   <input id="origin" placeholder="¿Dónde te recogemos?">
-   <label>Destino</label>
-   <input id="destination" placeholder="¿Adónde vas?">
-   <button class="primary" onclick="prepareTrip()">Preparar solicitud</button>
-   <p class="note">La ubicación y el destino deben ser correctos. La solicitud todavía no se envía al conductor.</p>
-   <div id="preview" class="hidden"></div>
-  </div>
- </section>
-
- <section id="driver" class="hidden">
-  <div class="card">
-   <div class="icon">🛵</div>
-   <h2>Panel del conductor</h2>
-   <p>Acceso privado del conductor.</p>
-   <label>Contraseña</label>
-   <input id="password" type="password" placeholder="Contraseña">
-   <button class="primary" onclick="alert('El acceso se conectará cuando configuremos el sistema de usuarios.')">Entrar</button>
-   <p class="note">El acceso real y la recepción de viajes se configurarán más adelante.</p>
-  </div>
- </section>
+<div class="tabs">
+<button class="tab active" id="passengerTab" onclick="showPage('passenger')">Pasajero</button>
+<button class="tab" id="driverTab" onclick="showPage('driver')">Conductor</button>
+</div>
+<section id="passenger">
+<div class="card">
+<h2>¿Adónde vamos?</h2>
+<p class="small">Completa tus datos para solicitar tu viaje.</p>
+<label>Tu nombre</label>
+<input id="name" placeholder="Escribe tu nombre">
+<label>Tu teléfono</label>
+<input id="phone" type="tel" placeholder="Tu número de teléfono">
+<label>Lugar de recogida</label>
+<input id="origin" placeholder="¿Dónde te recogemos?">
+<label>Destino</label>
+<input id="destination" placeholder="¿Adónde vas?">
+<button class="secondary" onclick="getLocation()">📍 Usar mi ubicación actual</button>
+<button class="primary" onclick="sendTrip()">SOLICITAR VIAJE</button>
+<p class="small">Se abrirá WhatsApp para enviar los datos al conductor.</p>
+</div>
+</section>
+<section id="driver" class="hidden">
+<div class="card" id="loginBox">
+<h2>🔐 Acceso del conductor</h2>
+<p class="small">Área privada.</p>
+<label>Correo electrónico</label>
+<input id="email" type="email" value="rayraul75@gmail.com">
+<label>Contraseña</label>
+<input id="password" type="password" placeholder="Tu contraseña">
+<button class="primary" onclick="login()">ENTRAR</button>
+<p id="loginMessage" class="small"></p>
+</div>
+<div class="card hidden" id="driverPanel">
+<h2>Panel del conductor</h2>
+<p>Sesión iniciada correctamente.</p>
+<p class="small">Las solicitudes se reciben por WhatsApp en esta versión.</p>
+<button class="primary" onclick="openWhatsApp()">ABRIR WHATSAPP</button>
+<button class="secondary" onclick="logout()">CERRAR SESIÓN</button>
+</div>
+</section>
 </main>
+<footer>© MotoTaxi Colón · Servicio de transporte</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
+const firebaseConfig={
+apiKey:"AIzaSyAE9bY_jjl5syuX1vNIXqw0TLWXOlFUx0M",
+authDomain:"mototaxi-colon.firebaseapp.com",
+projectId:"mototaxi-colon",
+storageBucket:"mototaxi-colon.firebasestorage.app",
+messagingSenderId:"901546122748",
+appId:"1:901546122748:web:6c77ef838aff7e41d7e679",
+measurementId:"G-ZCFB3FVR1B"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const driverPhone="5350874523";
 function showPage(page){
- document.getElementById('pass').classList.toggle('hidden',page!=='pass');
- document.getElementById('driver').classList.toggle('hidden',page!=='driver');
- document.getElementById('passTab').classList.toggle('active',page==='pass');
- document.getElementById('driverTab').classList.toggle('active',page==='driver');
+document.getElementById("passenger").classList.toggle("hidden",page!=="passenger");
+document.getElementById("driver").classList.toggle("hidden",page!=="driver");
+document.getElementById("passengerTab").classList.toggle("active",page==="passenger");
+document.getElementById("driverTab").classList.toggle("active",page==="driver");
 }
-function prepareTrip(){
- const n=document.getElementById('name').value.trim();
- const p=document.getElementById('phone').value.trim();
- const o=document.getElementById('origin').value.trim();
- const d=document.getElementById('destination').value.trim();
- if(!n||!p||!o||!d){alert('Completa todos los campos.');return;}
- const box=document.getElementById('preview');
- box.classList.remove('hidden');
- box.innerHTML='<hr><h3>Resumen del viaje</h3><p><b>Pasajero:</b> '+safe(n)+'</p><p><b>Recogida:</b> '+safe(o)+'</p><p><b>Destino:</b> '+safe(d)+'</p><p class="note">Este es solamente un resumen. Todavía no se ha enviado ninguna solicitud.</p>';
+function sendTrip(){
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const origin=document.getElementById("origin").value.trim();
+const destination=document.getElementById("destination").value.trim();
+if(!name||!phone||!origin||!destination){alert("Completa todos los campos.");return;}
+const message="🏍️ SOLICITUD DE MOTOTAXI COLÓN\n\nPasajero: "+name+"\nTeléfono: "+phone+"\nRecogida: "+origin+"\nDestino: "+destination;
+window.open("https://wa.me/"+driverPhone+"?text="+encodeURIComponent(message),"_blank");
 }
-function safe(s){
- return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getLocation(){
+if(!navigator.geolocation){alert("Tu navegador no permite obtener la ubicación.");return;}
+navigator.geolocation.getCurrentPosition(
+position=>{
+document.getElementById("origin").value="https://www.google.com/maps?q="+position.coords.latitude+","+position.coords.longitude;
+},
+()=>alert("No se pudo obtener la ubicación. Comprueba los permisos.")
+);
 }
+function login(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const message=document.getElementById("loginMessage");
+if(!email||!password){message.textContent="Escribe el correo y la contraseña.";return;}
+auth.signInWithEmailAndPassword(email,password).catch(error=>{
+message.textContent="No se pudo entrar. Comprueba tus datos y que el usuario esté creado en Firebase.";
+});
+}
+function logout(){auth.signOut();}
+function openWhatsApp(){window.open("https://wa.me/"+driverPhone,"_blank");}
+auth.onAuthStateChanged(user=>{
+document.getElementById("loginBox").classList.toggle("hidden",!!user);
+document.getElementById("driverPanel").classList.toggle("hidden",!user);
+});
 </script>
 </body>
 </html>
